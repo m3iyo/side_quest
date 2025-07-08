@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "388767313636",
+    "project_id": "sidequest-b36ab",
+    "storage_bucket": "sidequest-b36ab.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:388767313636:android:f0936849cc99324307c6f1",
+        "android_client_info": {
+          "package_name": "com.mycompany.sidequest"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAul_GXqf14B_N1-tSR9H49rP6Zf52C23c"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
