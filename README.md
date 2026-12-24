@@ -1,96 +1,53 @@
-# 🗡️ SideQuest
+# SideQuest
 
-A Flutter-based quest management platform where users can create and participate in various adventures and tasks.
+Post small jobs as quests, find an adventurer to help, and leave each other reviews. One Expo (React Native + TypeScript) codebase runs on Android, iOS and the web.
 
-## 📖 About
+The original Flutter version is on the `flutter` branch.
 
-SideQuest is a mobile and web application that connects quest creators with adventurers. Users can post tasks, find people to help with various activities, and build a community around shared adventures.
+## Status
 
-## ✨ Features
+| Area | State |
+|---|---|
+| Sign up, log in, log out | Real, through Firebase Auth |
+| Quests, chat, reviews, notifications | Working screens on **sample data**. Changes are lost when the app restarts. |
+| ID check during sign up | Screen only. Photos are never uploaded. |
 
-- **User Authentication** - Secure login and registration system
-- **Quest Creation** - Create and manage custom quests and tasks
-- **Adventurer Matching** - Find and select suitable adventurers for your quests
-- **Real-time Messaging** - Communicate with quest participants
-- **Profile Management** - Manage your adventurer profile and history
-- **Quest History** - Track completed and ongoing adventures
-- **Notifications** - Stay updated on quest activities
+## Run it
 
-## 🛠️ Built With
-
-- **Flutter** - Cross-platform UI framework
-- **Firebase** - Backend services (Auth, Firestore, Storage)
-- **Go Router** - Navigation and routing
-- **Provider** - State management
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- Flutter SDK (3.0.0 or higher)
-- Dart SDK
-- A code editor (VS Code, Android Studio, etc.)
-
-### Installation
-
-1. Clone the repository
-```bash
-git clone <repository-url>
-cd side_quest
-```
-
-2. Install dependencies
-```bash
-flutter pub get
-```
-
-3. Run the application
-```bash
-flutter run
-```
-
-### Building for Web
+Needs Node 22 or newer.
 
 ```bash
-flutter build web
+npm install
+npm run web       # browser
+npm run android   # emulator, or scan the QR code with Expo Go
 ```
 
-## 📱 Platforms Supported
-
-- ✅ **Web** - Fully supported and tested
-- ✅ **Android** - Mobile support available
-- ✅ **iOS** - Mobile support available
-
-## 🏗️ Project Structure
+Sign up and log in use the live Firebase project. To work without touching it, create `.env.local` with the line below and restart. Any email and password will then work. This only applies in development.
 
 ```
-lib/
-├── core/                 # Core utilities and configurations
-├── features/            # Feature-based modules
-│   ├── auth/           # Authentication
-│   ├── home/           # Home screen
-│   ├── messaging/      # Chat and communication
-│   ├── profile/        # User profiles
-│   └── quest/          # Quest management
-└── shared/             # Shared components and widgets
+EXPO_PUBLIC_DEMO_AUTH=1
 ```
 
-## 🎮 How It Works
+## Check and build
 
-1. **Sign Up/Login** - Create your account or sign in
-2. **Create Quests** - Post tasks or adventures you need help with
-3. **Browse Adventures** - Find interesting quests to participate in
-4. **Connect** - Message quest creators and adventurers
-5. **Complete** - Finish quests and build your reputation
+```bash
+npm run typecheck
+npm test
+npm run build:web                                  # static site in dist/
+npx eas-cli build --platform android               # needs a free Expo account
+```
 
-## 🤝 Contributing
+EAS makes a Play Store bundle by default. For an installable APK, run `npx eas-cli build:configure` and set `"android": { "buildType": "apk" }` on a build profile.
 
-This is a student project. Feel free to fork and experiment!
+## Layout
 
-## 📄 License
+```
+src/app/         Screens. File names are the routes.
+src/components/  Shared UI and quest cards
+src/data/        Quest rules (reducer.ts), sample data, and the provider screens use
+src/auth/        Firebase setup and the signed-in user
+src/lib/         Dates and form validation
+firebase/        Firestore and Storage rules, Cloud Functions
+```
 
-This project is for educational purposes.
-
----
-
-*Built with ❤️ using Flutter*
+To connect real quests, replace `src/data/sample.ts` and the actions in `src/data/QuestProvider.tsx` with Firestore. The screens only use `useQuests()`.

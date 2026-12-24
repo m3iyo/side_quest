@@ -8,18 +8,14 @@ service cloud.firestore {
       allow delete: if request.auth.uid == document;
     }
 
+    // Left over from the Flutter template. No app code uses these collections,
+    // so clients get no access. The Admin SDK and Firebase console still work.
     match /products/{document} {
-      allow create: if true;
-      allow read: if true;
-      allow write: if false;
-      allow delete: if false;
+      allow read, write: if false;
     }
 
     match /orders/{document} {
-      allow create: if true;
-      allow read: if true;
-      allow write: if false;
-      allow delete: if false;
+      allow read, write: if false;
     }
   }
 }
